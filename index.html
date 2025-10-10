@@ -1,35 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My To-Do List</title>
-     <link rel="stylesheet" type="text/css" media="screen" href="main.css">
-     <script defer src="main.js"></script>
-</head>
-<body>
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="row">
+        <h1>Att-Göra Lista</h1>
+        <button id="themetoggle" class="btn ghost" aria-label="Växla tema">
+          &#127762;
+        </button>
+      </header>
+      <p class="row">
+        Fyll i aktivitet som <em>du</em> vill uppfylla i
+        <strong>fältet nedan</strong>
+      </p>
+      <p id="completedElement"></p>
 
-    <h1>Att-Göra Lista</h1>
-    <p>Fyll i aktivitet som <em>du</em> vill uppfylla i <strong>fältet nedan</strong></p>
+      <label for="inputTodo" class="vh">Skriv in i detta fält </label>
+      <div class="row inputbar">
+        <input type="text" id="inputTodo" placeholder="Ex: Gå till gymmet" />
+        <button id="addTodoBtn" class="btn">Lägg till</button>
+      </div>
 
-    <p id="completedElement"></p>
+      <small role="alert"></small>
 
-
-    <label for="inputTodo">Skriv in i detta fält </label>
-    <input  type="text" id="inputTodo" placeholder="Ex: Gå till gymmet"> 
-
-
-    <button id="addTodoBtn">Lägg till</button>
-    
-    <small></small>
-
-     
-
-    <ul id="todoList">
-        
-    </ul>
-    
-</body>
-
+      <ul id="todoList" class="list"></ul>
+    </main>
+  </body>
 </html>
-
