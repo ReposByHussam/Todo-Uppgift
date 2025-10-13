@@ -12,16 +12,10 @@ let completed = 0;
 const allTheTodos = [];
 
 //En starttext som visar hur många aktiviteter användaren har utfört
-completedElement.textContent = "Aktiviteter som du har utfört: 0";
+completedElement.textContent = completed + " Completed";
 
 //En lyssnare på knappen, när man klickar på den ska en uppgift läggas till
 addTodoBtn.addEventListener("click", addTodo);
-const themetoggle = document.querySelector("#themetoggle");
-if (themetoggle) {
-  themetoggle.addEventListener("click", () => {
-    document.body.classList.toggle("dark");
-  });
-}
 
 //Funktionen som ska köras när användaren har klickat på knappen
 function addTodo() {
@@ -33,12 +27,16 @@ function addTodo() {
 
   //en if-sats som meddelar om användaren inte skriver in något men trycker på knappen ändå
   if (todoText.length === 0) {
-    infoTextElement.textContent = "Du måste skriva in något!";
+    infoTextElement.textContent = "Input must not be empty";
+    infoTextElement.style.animation = "none";
+    infoTextElement.offsetHeight;
+    infoTextElement.style.animation = "pulseText 300ms alternate 5";
     infoTextElement.classList.add("error");
     inputTodo.classList.add("error");
     return;
   }
   infoTextElement.textContent = "";
+  infoTextElement.style.animation = "none";
   infoTextElement.classList.remove("error");
   inputTodo.classList.remove("error");
 
@@ -74,13 +72,12 @@ function addTodo() {
     todoObject.completed = doneTodo;
 
     //Skriver ut den nya texten som räknar hur många aktiviteter användaren har utfört
-    completedElement.textContent =
-      "Aktiviteter som du har utfört: " + completed;
+    completedElement.textContent = completed + " Completed";
   });
 
   //Skapar soptunnan, ett litet <span> med soptunnsemoji
   const trashcan = document.createElement("span");
-  trashcan.innerHTML = "🗑️";
+  trashcan.textContent = "🗑️";
 
   //lägger till soptunnan i en class för att lättare kunna stylea i css
   trashcan.classList.add("trashcan");
@@ -90,8 +87,7 @@ function addTodo() {
     //en if-sats om användaren har markerat raden och den är klar, så ska räknaren sänkas
     if (itemText.classList.contains("completed")) {
       completed--;
-      completedElement.textContent =
-        "Aktiviteter som du har utfört: " + completed;
+      completedElement.textContent = completed + " Completed";
     }
 
     //hitta vilken index en aktivitet har i <ul>

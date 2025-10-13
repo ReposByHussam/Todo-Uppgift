@@ -9,22 +9,13 @@
   </head>
   <body>
     <main class="app">
-      <header class="row">
-        <h1>Att-Göra Lista</h1>
-        <button id="themetoggle" class="btn ghost" aria-label="Växla tema">
-          &#127762;
-        </button>
-      </header>
-      <p class="row">
-        Fyll i aktivitet som <em>du</em> vill uppfylla i
-        <strong>fältet nedan</strong>
-      </p>
-      <p id="completedElement"></p>
+      <h1 class="appTitle">My ToDo</h1>
+      <p id="completedElement" class="counter" aria-live="polite"></p>
 
-      <label for="inputTodo" class="vh">Skriv in i detta fält </label>
-      <div class="row inputbar">
-        <input type="text" id="inputTodo" placeholder="Ex: Gå till gymmet" />
-        <button id="addTodoBtn" class="btn">Lägg till</button>
+      <div class="inputrow">
+        <label for="inputTodo" class="vh">Skriv in i detta fält </label>
+        <input type="text" id="inputTodo" />
+        <button id="addTodoBtn" class="btn">OK</button>
       </div>
 
       <small role="alert"></small>
